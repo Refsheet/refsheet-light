@@ -122,11 +122,11 @@ class Image < ApplicationRecord # < Media
 
   validates_attachment_presence :image,
                                 unless: -> (i) { i.image_direct_upload_url.present? }
-
-  process_in_background :image,
-                        processing_image_url: -> (attachment) {
-                          ActionController::Base.helpers.image_path("placeholders/processing_500.png")
-                        }
+  #
+  # process_in_background :image,
+  #                       processing_image_url: -> (attachment) {
+  #                         ActionController::Base.helpers.image_path("placeholders/processing_500.png")
+  #                       }
 
   has_direct_upload :image
 

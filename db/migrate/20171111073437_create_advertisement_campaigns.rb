@@ -5,7 +5,12 @@ class CreateAdvertisementCampaigns < ActiveRecord::Migration[5.0]
       t.string :title
       t.string :caption
       t.string :link
-      t.attachment :image
+
+      t.string   :image_file_name
+      t.string   :image_content_type
+      t.bigint   :image_file_size
+      t.datetime :image_updated_at
+
       t.monetize :amount
       t.integer :slots_filled
       t.string :guid

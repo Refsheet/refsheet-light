@@ -87,7 +87,7 @@ class User < ApplicationRecord
   validates :username, presence: true,
             length: { minimum: 3, maximum: 50 },
             format: { with: /\A[a-z0-9][a-z0-9_-]+[a-z0-9]\z/i, message: 'no special characters' },
-            exclusion: { in: RouteRecognizer.instance.initial_path_segments, message: 'is reserved' },
+            # exclusion: { in: RouteRecognizer.instance.initial_path_segments, message: 'is reserved' },
             uniqueness: { case_sensitive: false }
 
   validates :email, presence: true,
@@ -144,10 +144,10 @@ class User < ApplicationRecord
                        content_type: { content_type: /image\/*/ },
                        size: { in: 0..25.megabytes }
 
-  process_in_background :avatar,
-                        processing_image_url: -> (attachment) {
-                          ActionController::Base.helpers.image_path("placeholders/processing_500.png")
-                        }
+  # process_in_background :avatar,
+  #                       processing_image_url: -> (attachment) {
+  #                         ActionController::Base.helpers.image_path("placeholders/processing_500.png")
+  #                       }
 
   has_markdown_field :profile
 

@@ -17,7 +17,7 @@ gem "jbuilder"
 # gem "kredis"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.7"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
@@ -26,7 +26,26 @@ gem "tzinfo-data", platforms: %i[ mswin mswin64 mingw x64_mingw jruby ]
 gem "bootsnap", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-# gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 1.2"
+
+# Leftovers from Old Refsheet
+gem "money-rails"
+gem "aws-sdk-s3"
+gem "mini_magick"
+gem "paper_trail"
+gem "paperclip"
+gem "paperclip-meta"
+gem "paranoia"
+gem "ranked-model"
+gem 'redcarpet'
+gem "scoped_search"
+gem "state_machines"
+gem "will_paginate"
+gem "state_machines-activerecord"
+gem "pundit"
+gem "google-cloud-storage", "~> 1.11", require: false
+gem 'gravatar_image_tag'
+gem 'ledermann-rails-settings'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

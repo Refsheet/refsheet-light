@@ -4,7 +4,12 @@ class AddWatermarkToImages < ActiveRecord::Migration[5.0]
       t.references :user
       t.string :name
       t.integer :images_count
-      t.attachment :image
+
+      t.string   :image_file_name
+      t.string   :image_content_type
+      t.bigint   :image_file_size
+      t.datetime :image_updated_at
+
       t.string :gravity
       t.integer :opacity
       t.boolean :repeat_x

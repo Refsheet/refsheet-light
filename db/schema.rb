@@ -2,16 +2,15 @@
 # of editing this file, please use the migrations feature of Active Record to
 # incrementally modify your database, and then regenerate this schema definition.
 #
-# This file is the source Rails uses to define your schema when running `rails
-# db:schema:load`. When creating a new database, `rails db:schema:load` tends to
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
 # be faster and is potentially less error prone than running all of your
 # migrations from scratch. Old migrations may fail to apply correctly if those
 # migrations use external dependencies or application code.
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_05_22_190812) do
-
+ActiveRecord::Schema[7.2].define(version: 2021_05_22_190812) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -20,7 +19,7 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "record_type", null: false
     t.bigint "record_id", null: false
     t.bigint "blob_id", null: false
-    t.datetime "created_at", null: false
+    t.datetime "created_at", precision: nil, null: false
     t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
     t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
   end
@@ -32,7 +31,7 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.text "metadata"
     t.bigint "byte_size", null: false
     t.string "checksum", null: false
-    t.datetime "created_at", null: false
+    t.datetime "created_at", precision: nil, null: false
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
   end
 
@@ -44,8 +43,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "activity_id"
     t.string "activity_method"
     t.string "activity_field"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.text "comment"
     t.integer "reply_to_activity_id"
     t.index ["activity_type"], name: "index_activities_on_activity_type"
@@ -62,19 +61,19 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "image_file_name"
     t.string "image_content_type"
     t.bigint "image_file_size"
-    t.datetime "image_updated_at"
+    t.datetime "image_updated_at", precision: nil
     t.integer "amount_cents", default: 0, null: false
     t.string "amount_currency", default: "USD", null: false
     t.integer "slots_filled", default: 0
     t.string "guid"
     t.string "status"
-    t.datetime "starts_at"
-    t.datetime "ends_at"
+    t.datetime "starts_at", precision: nil
+    t.datetime "ends_at", precision: nil
     t.boolean "recurring", default: false
     t.integer "total_impressions", default: 0
     t.integer "total_clicks", default: 0
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.integer "slots_requested", default: 0
     t.index ["ends_at"], name: "index_advertisement_campaigns_on_ends_at"
     t.index ["guid"], name: "index_advertisement_campaigns_on_guid"
@@ -85,9 +84,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "advertisement_slots", id: :serial, force: :cascade do |t|
     t.integer "active_campaign_id"
     t.integer "reserved_campaign_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.datetime "last_impression_at"
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.datetime "last_impression_at", precision: nil
     t.index ["active_campaign_id"], name: "index_advertisement_slots_on_active_campaign_id"
     t.index ["last_impression_at"], name: "index_advertisement_slots_on_last_impression_at"
     t.index ["reserved_campaign_id"], name: "index_advertisement_slots_on_reserved_campaign_id"
@@ -98,7 +97,7 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "user_id"
     t.string "name"
     t.jsonb "properties"
-    t.datetime "time"
+    t.datetime "time", precision: nil
     t.index ["name", "time"], name: "index_ahoy_events_on_name_and_time"
     t.index ["user_id", "name"], name: "index_ahoy_events_on_user_id_and_name"
     t.index ["visit_id", "name"], name: "index_ahoy_events_on_visit_id_and_name"
@@ -130,7 +129,7 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "utm_term"
     t.string "utm_content"
     t.string "utm_campaign"
-    t.datetime "started_at"
+    t.datetime "started_at", precision: nil
     t.index ["user_id"], name: "index_ahoy_visits_on_user_id"
     t.index ["visit_token"], name: "index_ahoy_visits_on_visit_token", unique: true
   end
@@ -141,9 +140,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "secret_digest"
     t.boolean "read_only", default: false
     t.string "name"
-    t.datetime "deleted_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["deleted_at"], name: "index_api_keys_on_deleted_at"
     t.index ["guid"], name: "index_api_keys_on_guid"
     t.index ["user_id"], name: "index_api_keys_on_user_id"
@@ -162,8 +161,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.boolean "locked"
     t.integer "media_count"
     t.integer "user_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index "lower((name)::text) varchar_pattern_ops", name: "index_artists_on_lower_name"
     t.index "lower((slug)::text) varchar_pattern_ops", name: "index_artists_on_lower_slug"
     t.index ["guid"], name: "index_artists_on_guid"
@@ -175,10 +174,10 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "user_id"
     t.string "summary"
     t.text "changes"
-    t.datetime "approved_at"
+    t.datetime "approved_at", precision: nil
     t.integer "approved_by_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["approved_by_id"], name: "index_artists_edits_on_approved_by_id"
     t.index ["guid"], name: "index_artists_edits_on_guid"
     t.index ["user_id"], name: "index_artists_edits_on_user_id"
@@ -190,10 +189,10 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "url"
     t.integer "submitted_by_id"
     t.integer "approved_by_id"
-    t.datetime "approved_at"
+    t.datetime "approved_at", precision: nil
     t.string "favicon_url"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["approved_by_id"], name: "index_artists_links_on_approved_by_id"
     t.index ["artist_id"], name: "index_artists_links_on_artist_id"
     t.index ["guid"], name: "index_artists_links_on_guid"
@@ -206,8 +205,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "user_id"
     t.integer "rating"
     t.text "comment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["artist_id"], name: "index_artists_reviews_on_artist_id"
     t.index ["guid"], name: "index_artists_reviews_on_guid"
     t.index ["user_id"], name: "index_artists_reviews_on_user_id"
@@ -220,10 +219,10 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "starting_bid_currency", default: "USD", null: false
     t.integer "minimum_increase_cents", default: 0, null: false
     t.string "minimum_increase_currency", default: "USD", null: false
-    t.datetime "starts_at"
-    t.datetime "ends_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "starts_at", precision: nil
+    t.datetime "ends_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["ends_at"], name: "index_auctions_on_ends_at"
     t.index ["starts_at"], name: "index_auctions_on_starts_at"
   end
@@ -239,8 +238,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "status"
     t.string "processor_id"
     t.string "type"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["type"], name: "index_bank_accounts_on_type"
     t.index ["user_id"], name: "index_bank_accounts_on_user_id"
   end
@@ -251,8 +250,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "invitation_id"
     t.integer "amount_cents", default: 0, null: false
     t.string "amount_currency", default: "USD", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["auction_id"], name: "index_bids_on_auction_id"
     t.index ["user_id"], name: "index_bids_on_user_id"
   end
@@ -260,8 +259,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "blocked_users", id: :serial, force: :cascade do |t|
     t.integer "user_id"
     t.integer "blocked_user_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["blocked_user_id"], name: "index_blocked_users_on_blocked_user_id"
     t.index ["user_id"], name: "index_blocked_users_on_user_id"
   end
@@ -274,8 +273,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "changed_swatch_id"
     t.text "reason"
     t.json "change_data"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["user_id"], name: "index_changelogs_on_user_id"
   end
 
@@ -285,8 +284,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "slug"
     t.integer "row_order"
     t.boolean "hidden"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.integer "characters_count", default: 0, null: false
     t.integer "visible_characters_count", default: 0, null: false
     t.integer "hidden_characters_count", default: 0, null: false
@@ -309,8 +308,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "slug"
     t.string "shortcode"
     t.text "profile"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "gender"
     t.string "species"
     t.string "height"
@@ -327,7 +326,7 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.boolean "hidden", default: false
     t.boolean "secret"
     t.integer "row_order"
-    t.datetime "deleted_at"
+    t.datetime "deleted_at", precision: nil
     t.text "custom_attributes"
     t.integer "version", default: 1
     t.string "guid"
@@ -347,9 +346,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "row_order"
     t.string "title"
     t.string "column_widths"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.datetime "deleted_at"
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.datetime "deleted_at", precision: nil
     t.index ["character_id"], name: "index_characters_profile_sections_on_character_id"
     t.index ["deleted_at"], name: "index_characters_profile_sections_on_deleted_at"
     t.index ["guid"], name: "index_characters_profile_sections_on_guid"
@@ -365,9 +364,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "widget_type"
     t.string "title"
     t.text "data"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.datetime "deleted_at"
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.datetime "deleted_at", precision: nil
     t.index ["character_id"], name: "index_characters_profile_widgets_on_character_id"
     t.index ["deleted_at"], name: "index_characters_profile_widgets_on_deleted_at"
     t.index ["guid"], name: "index_characters_profile_widgets_on_guid"
@@ -380,8 +379,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "user_id"
     t.text "color_data"
     t.string "guid"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["guid"], name: "index_color_schemes_on_guid"
     t.index ["user_id"], name: "index_color_schemes_on_user_id"
   end
@@ -393,9 +392,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "subject"
     t.boolean "muted"
     t.string "guid"
-    t.datetime "deleted_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["guid"], name: "index_conversations_on_guid"
     t.index ["recipient_id"], name: "index_conversations_on_recipient_id"
     t.index ["sender_id"], name: "index_conversations_on_sender_id"
@@ -406,11 +405,11 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "user_id"
     t.text "message"
     t.integer "reply_to_id"
-    t.datetime "read_at"
-    t.datetime "deleted_at"
+    t.datetime "read_at", precision: nil
+    t.datetime "deleted_at", precision: nil
     t.string "guid"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["conversation_id"], name: "index_conversations_messages_on_conversation_id"
     t.index ["guid"], name: "index_conversations_messages_on_guid"
     t.index ["reply_to_id"], name: "index_conversations_messages_on_reply_to_id"
@@ -421,8 +420,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "conversation_id"
     t.integer "message_id"
     t.integer "user_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["conversation_id"], name: "index_conversations_read_bookmarks_on_conversation_id"
     t.index ["message_id"], name: "index_conversations_read_bookmarks_on_message_id"
     t.index ["user_id"], name: "index_conversations_read_bookmarks_on_user_id"
@@ -435,15 +434,15 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "image_file_name"
     t.string "image_content_type"
     t.bigint "image_file_size"
-    t.datetime "image_updated_at"
+    t.datetime "image_updated_at", precision: nil
     t.string "gravity"
     t.integer "opacity"
     t.boolean "repeat_x"
     t.boolean "repeat_y"
     t.string "guid"
-    t.datetime "deleted_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "deleted_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["guid"], name: "index_custom_watermarks_on_guid"
     t.index ["user_id"], name: "index_custom_watermarks_on_user_id"
   end
@@ -452,8 +451,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "feedback_id"
     t.integer "user_id"
     t.text "comment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "freshdesk_id"
     t.index ["feedback_id"], name: "index_feedback_replies_on_feedback_id"
     t.index ["user_id"], name: "index_feedback_replies_on_user_id"
@@ -467,8 +466,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "trello_card_id"
     t.string "source_url"
     t.integer "visit_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.boolean "done"
     t.string "freshdesk_id"
   end
@@ -478,8 +477,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "karmic_type"
     t.integer "user_id"
     t.boolean "discord"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.integer "value", default: 1
     t.index ["karmic_id"], name: "index_forum_karmas_on_karmic_id"
     t.index ["karmic_type"], name: "index_forum_karmas_on_karmic_type"
@@ -493,12 +492,12 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "guid"
     t.text "content"
     t.integer "karma_total"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "content_html"
     t.boolean "admin_post", default: false
     t.boolean "moderator_post", default: false
-    t.datetime "deleted_at"
+    t.datetime "deleted_at", precision: nil
     t.boolean "edited", default: false
     t.index ["character_id"], name: "index_forum_posts_on_character_id"
     t.index ["deleted_at"], name: "index_forum_posts_on_deleted_at"
@@ -511,9 +510,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "forum_subscriptions", id: :serial, force: :cascade do |t|
     t.integer "discussion_id"
     t.integer "user_id"
-    t.datetime "last_read_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "last_read_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["discussion_id"], name: "index_forum_subscriptions_on_discussion_id"
     t.index ["user_id"], name: "index_forum_subscriptions_on_user_id"
   end
@@ -528,8 +527,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.text "content"
     t.boolean "locked"
     t.integer "karma_total", default: 0, null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "content_html"
     t.boolean "sticky"
     t.boolean "admin_post"
@@ -551,8 +550,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.boolean "locked"
     t.boolean "nsfw"
     t.boolean "no_rp"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.boolean "system_owned", default: false
     t.text "rules"
     t.text "prepost_message"
@@ -569,22 +568,6 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.index ["system_owned"], name: "index_forums_on_system_owned"
   end
 
-  create_table "guestbook_entries", force: :cascade do |t|
-    t.bigint "character_id"
-    t.bigint "author_user_id"
-    t.bigint "author_character_id"
-    t.text "message"
-    t.datetime "deleted_at"
-    t.string "guid"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
-    t.index ["author_character_id"], name: "index_guestbook_entries_on_author_character_id"
-    t.index ["author_user_id"], name: "index_guestbook_entries_on_author_user_id"
-    t.index ["character_id"], name: "index_guestbook_entries_on_character_id"
-    t.index ["deleted_at"], name: "index_guestbook_entries_on_deleted_at"
-    t.index ["guid"], name: "index_guestbook_entries_on_guid"
-  end
-
   create_table "images", id: :serial, force: :cascade do |t|
     t.integer "character_id"
     t.integer "artist_id"
@@ -593,16 +576,16 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "image_file_name"
     t.string "image_content_type"
     t.bigint "image_file_size"
-    t.datetime "image_updated_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "image_updated_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.integer "row_order"
     t.string "guid"
     t.string "gravity"
     t.boolean "nsfw"
     t.boolean "hidden", default: false
     t.integer "gallery_id"
-    t.datetime "deleted_at"
+    t.datetime "deleted_at", precision: nil
     t.string "title"
     t.string "background_color"
     t.integer "comments_count"
@@ -638,10 +621,10 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "invitations", id: :serial, force: :cascade do |t|
     t.integer "user_id"
     t.string "email"
-    t.datetime "seen_at"
-    t.datetime "claimed_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "seen_at", precision: nil
+    t.datetime "claimed_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "auth_code_digest"
     t.index "lower((email)::text) varchar_pattern_ops", name: "index_invitations_on_lower_email"
   end
@@ -655,10 +638,10 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "amount_cents", default: 0, null: false
     t.string "amount_currency", default: "USD", null: false
     t.boolean "requires_character"
-    t.datetime "published_at"
-    t.datetime "expires_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "published_at", precision: nil
+    t.datetime "expires_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.boolean "sold"
     t.integer "seller_id"
     t.index ["seller_id"], name: "index_items_on_seller_id"
@@ -673,7 +656,7 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "lodestone_id"
     t.string "name"
     t.string "nameday"
-    t.datetime "remote_updated_at"
+    t.datetime "remote_updated_at", precision: nil
     t.string "portrait_url"
     t.bigint "race_id"
     t.string "title"
@@ -683,8 +666,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "diety"
     t.string "gc_name"
     t.string "gc_rank_name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.bigint "character_id"
     t.index ["active_class_job_id"], name: "index_lodestone_characters_on_active_class_job_id"
     t.index ["character_id"], name: "index_lodestone_characters_on_character_id"
@@ -708,8 +691,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "exp_level_togo"
     t.boolean "specialized"
     t.boolean "job_active"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["lodestone_character_id"], name: "index_lodestone_class_jobs_on_lodestone_character_id"
     t.index ["name"], name: "index_lodestone_class_jobs_on_name"
   end
@@ -717,8 +700,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "lodestone_races", force: :cascade do |t|
     t.string "lodestone_id"
     t.string "name"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index "lower((name)::text) varchar_pattern_ops", name: "index_lodestone_races_on_lower_name"
     t.index ["lodestone_id"], name: "index_lodestone_races_on_lodestone_id"
   end
@@ -728,8 +711,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "name"
     t.string "datacenter"
     t.integer "characters_count"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index "lower((name)::text) varchar_pattern_ops", name: "index_lodestone_servers_on_lower_name"
     t.index ["lodestone_id"], name: "index_lodestone_servers_on_lodestone_id"
   end
@@ -741,9 +724,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.bigint "validated_by_user_id"
     t.bigint "tagged_by_user_id"
     t.text "notes"
-    t.datetime "validated_at"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "validated_at", precision: nil
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["artist_id"], name: "index_media_artist_credits_on_artist_id"
     t.index ["media_id"], name: "index_media_artist_credits_on_media_id"
     t.index ["tagged_by_user_id"], name: "index_media_artist_credits_on_tagged_by_user_id"
@@ -755,8 +738,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "user_id"
     t.integer "reply_to_comment_id"
     t.text "comment"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "guid"
     t.index ["guid"], name: "index_media_comments_on_guid"
     t.index ["media_id"], name: "index_media_comments_on_media_id"
@@ -767,8 +750,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "media_favorites", id: :serial, force: :cascade do |t|
     t.integer "media_id"
     t.integer "user_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["media_id"], name: "index_media_favorites_on_media_id"
     t.index ["user_id"], name: "index_media_favorites_on_user_id"
   end
@@ -787,8 +770,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "slug"
     t.string "password"
     t.bigint "featured_media_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["character_id"], name: "index_media_folders_on_character_id"
     t.index ["featured_media_id"], name: "index_media_folders_on_featured_media_id"
     t.index ["guid"], name: "index_media_folders_on_guid"
@@ -799,8 +782,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
 
   create_table "media_hashtags", id: :serial, force: :cascade do |t|
     t.string "tag"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index "lower((tag)::text) varchar_pattern_ops", name: "index_media_hashtags_on_lower_tag"
   end
 
@@ -809,8 +792,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "character_id"
     t.integer "position_x"
     t.integer "position_y"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["character_id"], name: "index_media_tags_on_character_id"
     t.index ["media_id"], name: "index_media_tags_on_media_id"
   end
@@ -824,8 +807,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.text "comment"
     t.string "dmca_source_url"
     t.string "status"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["moderatable_id"], name: "index_moderation_reports_on_moderatable_id"
     t.index ["moderatable_type"], name: "index_moderation_reports_on_moderatable_type"
     t.index ["sender_user_id"], name: "index_moderation_reports_on_sender_user_id"
@@ -842,9 +825,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "type"
     t.integer "actionable_id"
     t.string "actionable_type"
-    t.datetime "read_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "read_at", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "guid"
     t.index ["character_id"], name: "index_notifications_on_character_id"
     t.index ["guid"], name: "index_notifications_on_guid"
@@ -857,8 +840,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "item_id"
     t.integer "slot_id"
     t.integer "auction_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.integer "amount_cents"
     t.string "amount_currency", default: "USD"
     t.integer "processor_fee_cents"
@@ -868,8 +851,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "orders", id: :serial, force: :cascade do |t|
     t.integer "user_id"
     t.string "status"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "email"
   end
 
@@ -877,8 +860,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "user_id"
     t.integer "organization_id"
     t.boolean "admin"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["admin"], name: "index_organization_memberships_on_admin"
     t.index ["organization_id"], name: "index_organization_memberships_on_organization_id"
     t.index ["user_id"], name: "index_organization_memberships_on_user_id"
@@ -900,8 +883,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "vanity"
     t.string "url"
     t.integer "user_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "auth_code_digest"
     t.integer "pending_user_id"
     t.index "lower((email)::text) varchar_pattern_ops", name: "index_patreon_patrons_on_lower_email"
@@ -914,13 +897,13 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "patreon_pledges", id: :serial, force: :cascade do |t|
     t.string "patreon_id"
     t.integer "amount_cents"
-    t.datetime "declined_since"
+    t.datetime "declined_since", precision: nil
     t.boolean "patron_pays_fees"
     t.integer "pledge_cap_cents"
     t.integer "patreon_reward_id"
     t.integer "patreon_patron_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["patreon_id"], name: "index_patreon_pledges_on_patreon_id"
     t.index ["patreon_patron_id"], name: "index_patreon_pledges_on_patreon_patron_id"
   end
@@ -934,8 +917,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "title"
     t.string "url"
     t.boolean "grants_badge"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["patreon_id"], name: "index_patreon_rewards_on_patreon_id"
   end
 
@@ -948,8 +931,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "amount_cents", default: 0, null: false
     t.string "amount_currency", default: "USD", null: false
     t.string "status"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["order_id"], name: "index_payment_transfers_on_order_id"
     t.index ["payment_id"], name: "index_payment_transfers_on_payment_id"
     t.index ["processor_id"], name: "index_payment_transfers_on_processor_id"
@@ -964,8 +947,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "amount_currency", default: "USD", null: false
     t.string "state"
     t.string "failure_reason"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "type"
     t.integer "processor_fee_cents"
     t.index ["order_id"], name: "index_payments_on_order_id"
@@ -976,8 +959,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "permissions", id: :serial, force: :cascade do |t|
     t.integer "user_id"
     t.integer "role_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["role_id"], name: "index_permissions_on_role_id"
     t.index ["user_id", "role_id"], name: "index_permissions_on_user_id_and_role_id"
     t.index ["user_id"], name: "index_permissions_on_user_id"
@@ -995,13 +978,13 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "processor_id"
     t.string "first_name"
     t.string "last_name"
-    t.datetime "dob"
-    t.datetime "tos_acceptance_date"
+    t.datetime "dob", precision: nil
+    t.datetime "tos_acceptance_date", precision: nil
     t.string "tos_acceptance_ip"
     t.string "default_currency"
     t.string "processor_type"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["type"], name: "index_sellers_on_type"
     t.index ["user_id"], name: "index_sellers_on_user_id"
   end
@@ -1011,8 +994,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.text "value"
     t.string "target_type", null: false
     t.integer "target_id", null: false
-    t.datetime "created_at"
-    t.datetime "updated_at"
+    t.datetime "created_at", precision: nil
+    t.datetime "updated_at", precision: nil
     t.index ["target_type", "target_id", "var"], name: "index_settings_on_target_type_and_target_id_and_var", unique: true
     t.index ["target_type", "target_id"], name: "index_settings_on_target_type_and_target_id"
   end
@@ -1026,8 +1009,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "amount_cents", default: 0, null: false
     t.string "amount_currency", default: "USD", null: false
     t.boolean "requires_character"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "swatches", id: :serial, force: :cascade do |t|
@@ -1037,8 +1020,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.text "notes"
     t.integer "row_order"
     t.string "guid"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["character_id"], name: "index_swatches_on_character_id"
     t.index ["guid"], name: "index_swatches_on_guid"
     t.index ["row_order"], name: "index_swatches_on_row_order"
@@ -1055,9 +1038,9 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "payment_mode"
     t.string "status"
     t.string "reason_code"
-    t.datetime "valid_until"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "valid_until", precision: nil
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "transactions", id: :serial, force: :cascade do |t|
@@ -1065,8 +1048,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "processor_id"
     t.integer "amount_cents", default: 0, null: false
     t.string "amount_currency", default: "USD", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
   end
 
   create_table "transfers", id: :serial, force: :cascade do |t|
@@ -1075,12 +1058,12 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "sender_user_id"
     t.integer "destination_user_id"
     t.integer "invitation_id"
-    t.datetime "seen_at"
-    t.datetime "claimed_at"
-    t.datetime "rejected_at"
+    t.datetime "seen_at", precision: nil
+    t.datetime "claimed_at", precision: nil
+    t.datetime "rejected_at", precision: nil
     t.string "status"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "guid"
     t.index ["character_id"], name: "index_transfers_on_character_id"
     t.index ["destination_user_id"], name: "index_transfers_on_destination_user_id"
@@ -1093,8 +1076,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   create_table "user_followers", id: :serial, force: :cascade do |t|
     t.integer "following_id"
     t.integer "follower_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["follower_id"], name: "index_user_followers_on_follower_id"
     t.index ["following_id"], name: "index_user_followers_on_following_id"
   end
@@ -1104,8 +1087,8 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.integer "ahoy_visit_id"
     t.string "session_guid"
     t.string "session_token_digest"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["ahoy_visit_id"], name: "index_user_sessions_on_ahoy_visit_id"
     t.index ["session_guid"], name: "index_user_sessions_on_session_guid"
     t.index ["user_id"], name: "index_user_sessions_on_user_id"
@@ -1117,19 +1100,19 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.string "email"
     t.string "password_digest"
     t.text "profile"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.string "avatar_file_name"
     t.string "avatar_content_type"
     t.bigint "avatar_file_size"
-    t.datetime "avatar_updated_at"
+    t.datetime "avatar_updated_at", precision: nil
     t.json "settings"
     t.string "type"
     t.string "auth_code_digest"
     t.integer "parent_user_id"
     t.string "unconfirmed_email"
-    t.datetime "email_confirmed_at"
-    t.datetime "deleted_at"
+    t.datetime "email_confirmed_at", precision: nil
+    t.datetime "deleted_at", precision: nil
     t.boolean "avatar_processing"
     t.integer "support_pledge_amount", default: 0
     t.string "guid"
@@ -1138,13 +1121,13 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
     t.boolean "supporter"
     t.boolean "moderator"
     t.string "email_confirmation_token"
-    t.datetime "email_confirmation_created_at"
+    t.datetime "email_confirmation_created_at", precision: nil
     t.string "account_recovery_token"
-    t.datetime "account_recovery_created_at"
+    t.datetime "account_recovery_created_at", precision: nil
     t.string "otp_login_token"
-    t.datetime "otp_login_created_at"
+    t.datetime "otp_login_created_at", precision: nil
     t.string "email_change_token"
-    t.datetime "email_change_created_at"
+    t.datetime "email_change_created_at", precision: nil
     t.index "lower((email)::text) varchar_pattern_ops", name: "index_users_on_lower_email", unique: true
     t.index "lower((unconfirmed_email)::text) varchar_pattern_ops", name: "index_users_on_lower_unconfirmed_email", unique: true
     t.index "lower((username)::text) varchar_pattern_ops", name: "index_users_on_lower_username", unique: true
@@ -1159,11 +1142,12 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   end
 
   create_table "versions", force: :cascade do |t|
-    t.string "item_type", null: false
+    t.string "item_type"
+    t.string "{:null=>false}"
     t.bigint "item_id", null: false
     t.string "event", null: false
     t.string "whodunnit"
-    t.datetime "created_at"
+    t.datetime "created_at", precision: nil
     t.jsonb "object"
     t.jsonb "object_changes"
     t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
@@ -1186,9 +1170,6 @@ ActiveRecord::Schema.define(version: 2021_05_22_190812) do
   add_foreign_key "conversations_read_bookmarks", "conversations"
   add_foreign_key "conversations_read_bookmarks", "conversations_messages", column: "message_id"
   add_foreign_key "conversations_read_bookmarks", "users"
-  add_foreign_key "guestbook_entries", "characters"
-  add_foreign_key "guestbook_entries", "characters", column: "author_character_id"
-  add_foreign_key "guestbook_entries", "users", column: "author_user_id"
   add_foreign_key "images", "custom_watermarks"
   add_foreign_key "images", "media_folders"
   add_foreign_key "lodestone_characters", "characters"
