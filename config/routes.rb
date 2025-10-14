@@ -10,6 +10,17 @@ Rails.application.routes.draw do
   # Settings
   get 'settings', to: 'settings#index', as: 'settings'
 
+  # Characters - new/create don't need username in URL
+  get  'characters/new', to: 'characters#new', as: 'new_character'
+  post 'characters',     to: 'characters#create', as: 'characters'
+
+  # Character routes with username and slug
+  get    ':username/:slug',      to: 'characters#show',    as: 'character'
+  get    ':username/:slug/edit', to: 'characters#edit',    as: 'edit_character'
+  patch  ':username/:slug',      to: 'characters#update'
+  put    ':username/:slug',      to: 'characters#update'
+  delete ':username/:slug',      to: 'characters#destroy'
+
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check

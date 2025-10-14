@@ -13,9 +13,8 @@
         <%= link_to t('dashboard.settings'), settings_path, class: 'nav-link' %>
 
         <div class="header-user">
-          <%= image_tag current_user.avatar_url(:thumbnail), alt: current_user.name, class: 'user-avatar' %>
           <span class="user-name"><%= current_user.name %></span>
-          <%= button_to t('session.logout.button'), logout_path, method: :delete, class: 'btn btn-sm btn-outline' %>
+          <%= image_tag current_user.avatar_url(:thumbnail), alt: current_user.name, class: 'user-avatar' %>
         </div>
       <% end %>
     </nav>

@@ -50,9 +50,9 @@ class Character < ApplicationRecord
   include HasImageAttached
 
   belongs_to :user
-  belongs_to :color_scheme, autosave: true
-  belongs_to :featured_image, class_name: "Image"
-  belongs_to :profile_image, class_name: "Image"
+  belongs_to :color_scheme, autosave: true, optional: true
+  belongs_to :featured_image, class_name: "Image", optional: true
+  belongs_to :profile_image, class_name: "Image", optional: true
   has_many :swatches, dependent: :destroy
   has_many :images, dependent: :destroy
   has_many :media_folders, dependent: :destroy, class_name: "Media::Folder"
@@ -88,7 +88,7 @@ class Character < ApplicationRecord
             format: { with: /[a-z0-9]/i, message: 'must have at least one letter or number' }
 
   validates_uniqueness_of :shortcode
-  
+
   validates_format_of :shortcode,
                       with: /\A[^\s?&=.+]{3,}\z/i,
                       message: 'can not contain spaces or special characters, and must be at least 3 letters',

@@ -1,33 +1,8 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
 
 en:
+  common:
+    cancel: "Cancel"
+
   session:
     login:
       title: "Log In"
@@ -58,3 +33,45 @@ en:
     account:
       title: "Account Settings"
       coming_soon: "Settings page coming soon..."
+
+  characters:
+    new:
+      title: "Create New Character"
+    edit:
+      title: "Edit %{name}"
+    create:
+      success: "Character '%{name}' created successfully!"
+      failure: "Could not create character. Please check the form for errors."
+    update:
+      success: "Character '%{name}' updated successfully!"
+      failure: "Could not update character. Please check the form for errors."
+    destroy:
+      success: "Character '%{name}' has been deleted."
+    unauthorized: "You don't have permission to do that."
+    form:
+      errors: "%{count} error(s) prevented this character from being saved:"
+      basic_info: "Basic Information"
+      details: "Character Details"
+      visibility: "Visibility Settings"
+      name: "Name"
+      name_hint: "Your character's name (required)"
+      shortcode: "Shortcode"
+      shortcode_placeholder: "custom-url-slug"
+      shortcode_hint: "Custom URL identifier (auto-generated if left blank)"
+      species: "Species"
+      gender: "Gender"
+      height: "Height"
+      weight: "Weight"
+      body_type: "Body Type"
+      personality: "Personality"
+      profile: "Profile / Bio"
+      likes: "Likes"
+      dislikes: "Dislikes"
+      special_notes: "Special Notes"
+      markdown_supported: "Markdown formatting is supported"
+      nsfw: "Mark as NSFW"
+      nsfw_hint: "Check this if the character contains adult content"
+      hidden: "Hide from public"
+      hidden_hint: "Hidden characters are only visible to you"
+      create: "Create Character"
+      update: "Update Character"

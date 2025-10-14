@@ -1,0 +1,110 @@
+<%= form_with model: @character, local: true, class: 'character-form' do |f| %>
+  <% if @character.errors.any? %>
+    <div class="form-errors">
+      <h3><%= t('characters.form.errors', count: @character.errors.count) %></h3>
+      <ul>
+        <% @character.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <section class="form-section">
+    <h2><%= t('characters.form.basic_info') %></h2>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :name, t('characters.form.name') %>
+        <%= f.text_field :name, class: 'form-control', required: true, autofocus: true %>
+        <small class="form-hint"><%= t('characters.form.name_hint') %></small>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :shortcode, t('characters.form.shortcode') %>
+        <%= f.text_field :shortcode, class: 'form-control', placeholder: t('characters.form.shortcode_placeholder') %>
+        <small class="form-hint"><%= t('characters.form.shortcode_hint') %></small>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :species, t('characters.form.species') %>
+        <%= f.text_field :species, class: 'form-control' %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :gender, t('characters.form.gender') %>
+        <%= f.text_field :gender, class: 'form-control' %>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :height, t('characters.form.height') %>
+        <%= f.text_field :height, class: 'form-control' %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :weight, t('characters.form.weight') %>
+        <%= f.text_field :weight, class: 'form-control' %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :body_type, t('characters.form.body_type') %>
+        <%= f.text_field :body_type, class: 'form-control' %>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2><%= t('characters.form.details') %></h2>
+
+    <div class="form-group">
+      <%= f.label :personality, t('characters.form.personality') %>
+      <%= f.text_field :personality, class: 'form-control' %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :profile, t('characters.form.profile') %>
+      <%= f.text_area :profile, class: 'form-control', rows: 8 %>
+      <small class="form-hint"><%= t('characters.form.markdown_supported') %></small>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :likes, t('characters.form.likes') %>
+      <%= f.text_area :likes, class: 'form-control', rows: 4 %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :dislikes, t('characters.form.dislikes') %>
+      <%= f.text_area :dislikes, class: 'form-control', rows: 4 %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :special_notes, t('characters.form.special_notes') %>
+      <%= f.text_area :special_notes, class: 'form-control', rows: 4 %>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2><%= t('characters.form.visibility') %></h2>
+
+    <div class="form-checkbox">
+      <%= f.check_box :nsfw, class: 'checkbox-input' %>
+      <%= f.label :nsfw, t('characters.form.nsfw'), class: 'checkbox-label' %>
+      <small class="form-hint"><%= t('characters.form.nsfw_hint') %></small>
+    </div>
+
+    <div class="form-checkbox">
+      <%= f.check_box :hidden, class: 'checkbox-input' %>
+      <%= f.label :hidden, t('characters.form.hidden'), class: 'checkbox-label' %>
+      <small class="form-hint"><%= t('characters.form.hidden_hint') %></small>
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <%= f.submit @character.new_record? ? t('characters.form.create') : t('characters.form.update'), class: 'btn btn-primary' %>
+    <%= link_to t('common.cancel'), root_path, class: 'btn btn-outline' %>
+  </div>
+<% end %>

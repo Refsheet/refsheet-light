@@ -1,8 +1,12 @@
-<div class="dashboard-container">
-  <section class="characters-section">
+<div class="page-container">
+  <header class="page-header">
+    <h1><%= t('dashboard.welcome', name: current_user.name) %></h1>
+  </header>
+
+  <section class="content-section">
     <div class="section-header">
       <h2><%= t('dashboard.characters.title') %></h2>
-      <%= link_to t('dashboard.characters.new'), '#', class: 'btn btn-primary' %>
+      <%= link_to t('dashboard.characters.new'), new_character_path, class: 'btn btn-primary' %>
     </div>
 
     <% if @characters.any? %>
@@ -14,8 +18,8 @@
               <p class="character-preview"><%= truncate(character.profile, length: 100) %></p>
             <% end %>
             <div class="character-actions">
-              <%= link_to t('dashboard.characters.view'), '#', class: 'btn btn-sm' %>
-              <%= link_to t('dashboard.characters.edit'), '#', class: 'btn btn-sm' %>
+              <%= link_to t('dashboard.characters.view'), character_path(username: current_user.username, slug: character.slug), class: 'btn btn-sm' %>
+              <%= link_to t('dashboard.characters.edit'), edit_character_path(username: current_user.username, slug: character.slug), class: 'btn btn-sm' %>
             </div>
           </div>
         <% end %>
@@ -23,7 +27,7 @@
     <% else %>
       <div class="empty-state">
         <p><%= t('dashboard.characters.empty') %></p>
-        <%= link_to t('dashboard.characters.create_first'), '#', class: 'btn btn-primary' %>
+        <%= link_to t('dashboard.characters.create_first'), new_character_path, class: 'btn btn-primary' %>
       </div>
     <% end %>
   </section>
