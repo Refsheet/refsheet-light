@@ -1,0 +1,23 @@
+<header class="site-header">
+  <div class="header-container">
+    <div class="header-brand">
+      <%= link_to root_path, class: 'brand-link' do %>
+        <%= image_tag 'RefsheetLogo_64.png', alt: 'Refsheet', class: 'brand-logo' %>
+        <span class="brand-name">Refsheet Viewer</span>
+      <% end %>
+    </div>
+
+    <nav class="header-nav">
+      <% if logged_in? %>
+        <%= link_to t('dashboard.characters.title'), root_path, class: 'nav-link' %>
+        <%= link_to t('dashboard.settings'), settings_path, class: 'nav-link' %>
+
+        <div class="header-user">
+          <%= image_tag current_user.avatar_url(:thumbnail), alt: current_user.name, class: 'user-avatar' %>
+          <span class="user-name"><%= current_user.name %></span>
+          <%= button_to t('session.logout.button'), logout_path, method: :delete, class: 'btn btn-sm btn-outline' %>
+        </div>
+      <% end %>
+    </nav>
+  </div>
+</header>

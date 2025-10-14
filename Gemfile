@@ -33,8 +33,8 @@ gem "money-rails"
 gem "aws-sdk-s3"
 gem "mini_magick"
 gem "paper_trail"
-gem "paperclip"
-gem "paperclip-meta"
+gem "kt-paperclip"
+gem "kt-paperclip-meta"
 gem "paranoia"
 gem "ranked-model"
 gem 'redcarpet'
@@ -46,6 +46,7 @@ gem "pundit"
 gem "google-cloud-storage", "~> 1.11", require: false
 gem 'gravatar_image_tag'
 gem 'ledermann-rails-settings'
+gem "counter_culture"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -61,6 +62,7 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+  gem "faker"
 
   # Highlight the fine-grained location where an error occurred [https://github.com/ruby/error_highlight]
   gem "error_highlight", ">= 0.4.0", platforms: [ :ruby ]

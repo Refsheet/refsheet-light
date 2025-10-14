@@ -25,7 +25,7 @@ module Users::AuthCodeDecorator
       auth_code = self.email_confirmation_token
     end
 
-    UserMailer.welcome(self.id, auth_code).deliver_later!
+    # UserMailer.welcome(self.id, auth_code).deliver_later!
     auth_code
   end
 
