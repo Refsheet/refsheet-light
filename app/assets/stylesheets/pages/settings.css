@@ -1,0 +1,16 @@
+/* app/assets/stylesheets/pages/settings.css */
+
+/* ===== Settings Page ===== */
+.settings-section {
+    background-color: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.5rem;
+}
+
+.settings-section h2 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}

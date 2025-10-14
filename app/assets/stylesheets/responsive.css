@@ -1,0 +1,82 @@
+/* app/assets/stylesheets/responsive.css */
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+    .page-container {
+        padding: 1rem;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .characters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flash-messages {
+        left: 20px;
+        right: 20px;
+        max-width: none;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem;
+    }
+
+    .header-nav {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .header-user {
+        width: 100%;
+        padding-left: 0;
+        border-left: none;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-color);
+        justify-content: space-between;
+    }
+
+    .brand-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .brand-name {
+        font-size: 1.25rem;
+    }
+
+    .character-header-content {
+        flex-direction: column;
+    }
+
+    .character-actions {
+        width: 100%;
+    }
+
+    .character-actions .btn {
+        flex: 1;
+    }
+
+    .character-preferences {
+        grid-template-columns: 1fr;
+    }
+
+    .character-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

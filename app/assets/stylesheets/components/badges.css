@@ -1,0 +1,21 @@
+/* app/assets/stylesheets/components/badges.css */
+
+/* ===== Badges ===== */
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-nsfw {
+    background-color: var(--error);
+    color: white;
+}
+
+.badge-hidden {
+    background-color: var(--warning);
+    color: var(--bg-primary);
+}
