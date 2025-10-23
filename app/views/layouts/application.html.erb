@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="<% I18n.locale %>">
   <head>
     <title><%= content_for(:title) || "Refsheet Light" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,8 +17,8 @@
     <%= javascript_include_tag "flash_messages", "data-turbo-track": "reload", defer: true %>
   </head>
 
-  <body>
-    <%= render 'partial/header' if logged_in? %>
+  <body class="<%= controller_name %> <%= action_name %> <%= yield(:body_class) %>">
+    <%= render 'partial/header' %>
     <%= render 'partial/flash' %>
 
     <main class="main-content">

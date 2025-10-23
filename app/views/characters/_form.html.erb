@@ -1,4 +1,4 @@
-<%= form_with model: @character, local: true, class: 'character-form' do |f| %>
+<%= form_with model: @character, local: true, class: 'character-form card' do |f| %>
   <% if @character.errors.any? %>
     <div class="form-errors">
       <h3><%= t('characters.form.errors', count: @character.errors.count) %></h3>

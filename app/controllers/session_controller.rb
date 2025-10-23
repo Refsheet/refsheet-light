@@ -8,7 +8,7 @@ class SessionController < ApplicationController
 
     if user && user.authenticate(params[:password])
       session[:user_id] = user.id
-      redirect_to root_path, notice: t('session.login.success')
+      redirect_to root_path
     else
       flash.now[:alert] = t('session.login.failure')
       render :new, status: :unprocessable_entity
