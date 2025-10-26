@@ -56,8 +56,8 @@ class Image < ApplicationRecord # < Media
   IMAGE_GRAVITIES = %w(NorthWest North NorthEast West Center East SouthWest South SouthEast).freeze
   DEFAULT_GRAVITY = IMAGE_GRAVITIES[1].freeze
 
-  belongs_to :character, inverse_of: :images
-  belongs_to :folder, inverse_of: :media, foreign_key: :media_folder_id, class_name: "Media::Folder"
+  belongs_to :character, inverse_of: :images, optional: false
+  belongs_to :folder, inverse_of: :media, foreign_key: :media_folder_id, class_name: "Media::Folder", optional: true
   has_one :user, through: :character
   has_many :favorites, foreign_key: :media_id, class_name: "Media::Favorite", dependent: :destroy
   has_many :comments, foreign_key: :media_id, class_name: "Media::Comment", dependent: :destroy
@@ -120,8 +120,6 @@ class Image < ApplicationRecord # < Media
                        content_type: { content_type: /image\/*/ },
                        size: { in: 0..25.megabytes }
 
-  validates_attachment_presence :image,
-                                unless: -> (i) { i.image_direct_upload_url.present? }
   #
   # process_in_background :image,
   #                       processing_image_url: -> (attachment) {

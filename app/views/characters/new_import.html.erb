@@ -1,0 +1,33 @@
+<div class="page-container narrow">
+  <header class="page-header">
+    <h1><%= t('characters.import.title') %></h1>
+    <div class="page-header-actions">
+      <%= link_to t('common.cancel'), root_path, class: 'btn btn-outline' %>
+    </div>
+  </header>
+
+  <%= form_with url: import_character_path, method: :post, local: true, class: "character-form card" do |f| %>
+    <div class="form-row">
+      <div class="form-group">
+        <%= f.label :username, t('characters.import.username') %>
+        <%= f.text_field :username,
+                           default: current_user.username,
+                         class: 'form-control',
+                           required: true,
+                           autofocus: true %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :character, t('characters.import.character_slug') %>
+        <%= f.text_field :character, class: 'form-control',
+                           required: true %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= link_to t('common.cancel'), root_path, class: 'btn btn-secondary' %>
+      <%= f.submit t('characters.import.submit'),
+                   class: 'btn btn-primary' %>
+    </div>
+  <% end %>
+</div>

@@ -27,6 +27,7 @@ en:
       edit: "Edit"
       empty: "You don't have any characters yet."
       create_first: "Create Your First Character"
+      import: "Import Character"
 
   settings:
     title: "Settings"
@@ -61,7 +62,11 @@ en:
       failure: "Could not update character. Please check the form for errors."
     destroy:
       success: "Character '%{name}' has been deleted."
+      failure: "Could not delete character '%{name}'. Please try again."
     unauthorized: "You don't have permission to do that."
+    errors:
+      hidden: "This character is hidden and cannot be viewed."
+      not_owner: "You don't own this character."
     form:
       errors: "%{count} error(s) prevented this character from being saved:"
       basic_info: "Basic Information"
@@ -89,3 +94,35 @@ en:
       hidden_hint: "Hidden characters are only visible to you"
       create: "Create Character"
       update: "Update Character"
+    import:
+      username_required: "Username and character name are required"
+      started: "Character import started! You'll be notified when it's complete."
+      title: "Import Character"
+      username: "Remote Username"
+      character_slug: "Remote Character URL Slug"
+      submit: "Start Import"
+
+  errors:
+    not_found: "The page you were looking for doesn't exist."
+    not_authorized: "You are not authorized to perform this action."
+    authentication_required: "You must be logged in to access this page."
+    record_not_found: "%{type} not found."
+    record: "Record"
+    user_not_found: "User '%{username}' not found."
+    character_not_found: "Character '%{slug}' not found for user @%{username}."
+    parameter_missing: "Required parameter '%{parameter}' is missing."
+    invalid_request: "The request could not be processed."
+    server_error: "Something went wrong. Please try again later."
+    go_home: "Go to Home Page"
+    go_back: "Go Back"
+
+  pundit:
+    not_authorized: "You are not authorized to perform this action."
+    character_policy:
+      show?: "You cannot view this character."
+      create?: "You must be logged in to create a character."
+      new?: "You must be logged in to create a character."
+      update?: "You cannot edit this character."
+      edit?: "You cannot edit this character."
+      destroy?: "You cannot delete this character."
+      import?: "You must be logged in to import characters."

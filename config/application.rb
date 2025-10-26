@@ -27,6 +27,7 @@ module RefsheetLight
     config.time_zone = 'Central Time (US & Canada)'
     config.active_record.default_timezone = :utc
     config.active_record.default_column_serializer = YAML
+    config.active_record.belongs_to_required_by_default = false
 
     # ActiveStorage
     config.active_storage.variant_processor = :vips

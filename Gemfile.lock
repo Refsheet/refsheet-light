@@ -466,6 +466,7 @@ DEPENDENCIES
   ranked-model
   redcarpet
   rubocop-rails-omakase
+  ruby-vips (~> 2.0)
   scoped_search
   selenium-webdriver
   sprockets-rails

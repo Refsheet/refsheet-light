@@ -5,7 +5,7 @@
         <h1><%= @character.name %></h1>
         <div class="character-meta">
           <span class="character-owner">
-            <%= link_to "@#{@user.username}", "#", class: 'username-link' %>
+            <%= link_to "@#{@character.user.username}", "#", class: 'username-link' %>
           </span>
           <% if @character.nsfw %>
             <span class="badge badge-nsfw"><%= t('characters.show.nsfw') %></span>
@@ -18,8 +18,8 @@
 
       <% if @character.managed_by?(current_user) %>
         <div class="character-actions">
-          <%= link_to t('characters.show.edit'), edit_character_path(username: @user.username, slug: @character.slug), class: 'btn btn-secondary' %>
-          <%= button_to t('characters.show.delete'), character_path(username: @user.username, slug: @character.slug),
+          <%= link_to t('characters.show.edit'), edit_character_path(username: @character.user.username, slug: @character.slug), class: 'btn btn-secondary' %>
+          <%= button_to t('characters.show.delete'), character_path(username: @character.user.username, slug: @character.slug),
                         method: :delete,
                         data: { confirm: t('characters.show.delete_confirm', name: @character.name) },
                         class: 'btn btn-outline' %>
@@ -33,47 +33,35 @@
     <section class="character-card">
       <h2><%= t('characters.show.basic_info') %></h2>
       <div class="character-info-grid">
-        <% if @character.species.present? %>
-          <div class="info-item">
-            <span class="info-label"><%= t('characters.form.species') %></span>
-            <span class="info-value"><%= @character.species %></span>
-          </div>
-        <% end %>
+        <div class="info-item">
+          <span class="info-label"><%= t('characters.form.species') %></span>
+          <span class="info-value"><%= @character.species %></span>
+        </div>
 
-        <% if @character.gender.present? %>
-          <div class="info-item">
-            <span class="info-label"><%= t('characters.form.gender') %></span>
-            <span class="info-value"><%= @character.gender %></span>
-          </div>
-        <% end %>
+        <div class="info-item">
+          <span class="info-label"><%= t('characters.form.gender') %></span>
+          <span class="info-value"><%= @character.gender %></span>
+        </div>
 
-        <% if @character.height.present? %>
-          <div class="info-item">
-            <span class="info-label"><%= t('characters.form.height') %></span>
-            <span class="info-value"><%= @character.height %></span>
-          </div>
-        <% end %>
+        <div class="info-item">
+          <span class="info-label"><%= t('characters.form.height') %></span>
+          <span class="info-value"><%= @character.height %></span>
+        </div>
 
-        <% if @character.weight.present? %>
-          <div class="info-item">
-            <span class="info-label"><%= t('characters.form.weight') %></span>
-            <span class="info-value"><%= @character.weight %></span>
-          </div>
-        <% end %>
+        <div class="info-item">
+          <span class="info-label"><%= t('characters.form.weight') %></span>
+          <span class="info-value"><%= @character.weight %></span>
+        </div>
 
-        <% if @character.body_type.present? %>
-          <div class="info-item">
-            <span class="info-label"><%= t('characters.form.body_type') %></span>
-            <span class="info-value"><%= @character.body_type %></span>
-          </div>
-        <% end %>
+        <div class="info-item">
+          <span class="info-label"><%= t('characters.form.body_type') %></span>
+          <span class="info-value"><%= @character.body_type %></span>
+        </div>
 
-        <% if @character.personality.present? %>
-          <div class="info-item">
-            <span class="info-label"><%= t('characters.form.personality') %></span>
-            <span class="info-value"><%= @character.personality %></span>
-          </div>
-        <% end %>
+        <div class="info-item">
+          <span class="info-label"><%= t('characters.form.personality') %></span>
+          <span class="info-value"><%= @character.personality %></span>
+        </div>
       </div>
     </section>
 
@@ -88,37 +76,29 @@
     <% end %>
 
     <!-- Likes and Dislikes -->
-    <% if @character.likes.present? || @character.dislikes.present? %>
-      <div class="character-preferences">
-        <% if @character.likes.present? %>
-          <section class="character-card preference-card">
-            <h2><%= t('characters.show.likes') %></h2>
-            <div class="character-description">
-              <%= simple_format(@character.likes) %>
-            </div>
-          </section>
-        <% end %>
-
-        <% if @character.dislikes.present? %>
-          <section class="character-card preference-card">
-            <h2><%= t('characters.show.dislikes') %></h2>
-            <div class="character-description">
-              <%= simple_format(@character.dislikes) %>
-            </div>
-          </section>
-        <% end %>
-      </div>
-    <% end %>
-
-    <!-- Special Notes -->
-    <% if @character.special_notes.present? %>
-      <section class="character-card">
-        <h2><%= t('characters.show.special_notes') %></h2>
+    <div class="character-preferences">
+      <section class="character-card preference-card">
+        <h2><%= t('characters.show.likes') %></h2>
         <div class="character-description">
-          <%= simple_format(@character.special_notes) %>
+          <%= simple_format(@character.likes) %>
         </div>
       </section>
-    <% end %>
+
+      <section class="character-card preference-card">
+        <h2><%= t('characters.show.dislikes') %></h2>
+        <div class="character-description">
+          <%= simple_format(@character.dislikes) %>
+        </div>
+      </section>
+    </div>
+
+    <!-- Special Notes -->
+    <section class="character-card">
+      <h2><%= t('characters.show.special_notes') %></h2>
+      <div class="character-description">
+        <%= simple_format(@character.special_notes) %>
+      </div>
+    </section>
 
     <!-- Character Details Footer -->
     <section class="character-footer">
@@ -126,19 +106,15 @@
         <span class="timestamp">
           <%= t('characters.show.created_at', date: l(@character.created_at, format: :long)) %>
         </span>
-        <% if @character.updated_at != @character.created_at %>
-          <span class="timestamp">
-            <%= t('characters.show.updated_at', date: l(@character.updated_at, format: :long)) %>
-          </span>
-        <% end %>
+        <span class="timestamp">
+          <%= t('characters.show.updated_at', date: l(@character.updated_at, format: :long)) %>
+        </span>
       </div>
 
-      <% if @character.shortcode.present? %>
-        <div class="character-shortcode">
-          <span class="shortcode-label"><%= t('characters.show.shortcode') %>:</span>
-          <code><%= @character.shortcode %></code>
-        </div>
-      <% end %>
+      <div class="character-shortcode">
+        <span class="shortcode-label"><%= t('characters.show.shortcode') %>:</span>
+        <code><%= @character.shortcode %></code>
+      </div>
     </section>
   </div>
 </div>

@@ -2,6 +2,9 @@
   <section class="content-section">
     <div class="section-header">
       <h2><%= t('dashboard.characters.title') %></h2>
+      <% if current_user.admin? %>
+        <%= link_to t('dashboard.characters.import'), import_character_path, class: 'btn btn-outlined' %>
+      <% end %>
       <%= link_to t('dashboard.characters.new'), new_character_path, class: 'btn btn-primary' %>
     </div>
 

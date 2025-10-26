@@ -26,9 +26,9 @@
 class Activity < ApplicationRecord
   include HasGuid
 
-  belongs_to :user
-  belongs_to :character
-  belongs_to :activity, polymorphic: true
+  belongs_to :user, optional: true
+  belongs_to :character, optional: true
+  belongs_to :activity, polymorphic: true, optional: true
 
   # Active Record needs this to eager load all the things...
   belongs_to :activity_image, ->{ joins(:activities).where(activities: { id: Activity.where(activity_type: 'Image') }) }, class_name: 'Image', foreign_key: :activity_id
