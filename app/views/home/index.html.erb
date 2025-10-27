@@ -11,16 +11,7 @@
     <% if @characters.any? %>
       <div class="characters-grid">
         <% @characters.each do |character| %>
-          <div class="character-card card">
-            <h3><%= character.name %></h3>
-            <% if character.profile.present? %>
-              <p class="character-preview"><%= truncate(character.profile, length: 100) %></p>
-            <% end %>
-            <div class="character-actions">
-              <%= link_to t('dashboard.characters.view'), character_path(username: current_user.username, slug: character.slug), class: 'btn btn-sm btn-primary' %>
-              <%= link_to t('dashboard.characters.edit'), edit_character_path(username: current_user.username, slug: character.slug), class: 'btn btn-sm btn-primary' %>
-            </div>
-          </div>
+          <%= render 'characters/card', character: character %>
         <% end %>
       </div>
     <% else %>

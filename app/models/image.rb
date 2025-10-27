@@ -79,7 +79,7 @@ class Image < ApplicationRecord # < Media
   }
 
   has_image_attached :upload,
-                     default_url: '/assets/default.png',
+                     default_url: '/assets/CharacterProfileIcon.svg',
                      defaults: {
                          crop: :attention,
                      },
@@ -94,7 +94,7 @@ class Image < ApplicationRecord # < Media
                      }
 
   has_attached_file :image,
-                    default_url: -> (_style) { ActionController::Base.helpers.image_url('default.png') },
+                    default_url: -> (_style) { ActionController::Base.helpers.image_url('CharacterProfileIcon.svg') },
                     processors: [:upload_processor],
                     styles: {
                         thumbnail: "#{SIZE[:thumbnail]}x#{SIZE[:thumbnail]}^",

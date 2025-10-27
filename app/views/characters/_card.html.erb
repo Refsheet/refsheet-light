@@ -1,0 +1,18 @@
+<div class="character-card small card" style="<%= character_style(character, ColorSchemeHelper::STYLE_CARD) %>>">
+  <div class="character-content">
+    <div class="character-card-text">
+      <h3 style="<%= character_style(character, { color: 'primary' }) %>"><%= character.name %></h3>
+      <p class="character-preview"><%= character.species %></p>
+    </div>
+
+    <div class="character-actions">
+      <%= link_to t('dashboard.characters.view'), character_path(username: current_user.username, slug: character.slug), class: 'btn btn-sm btn-primary', style: character_style(character, ColorSchemeHelper::STYLE_BUTTON) %>
+      <%= link_to t('dashboard.characters.edit'), edit_character_path(username: current_user.username, slug: character.slug), class: 'btn btn-sm btn-primary', style: character_style(character, ColorSchemeHelper::STYLE_BUTTON) %>
+    </div>
+  </div>
+
+  <div class="character-image">
+    <%= image_tag character.avatar_url, alt: character.name %>
+    <div class="frame" style="<%= character_style(character, ColorSchemeHelper::STYLE_CARD) %>>"></div>
+  </div>
+</div>

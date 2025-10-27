@@ -1,107 +1,160 @@
-<div class="page-container">
-  <header class="character-header">
-    <div class="character-header-content">
-      <div class="character-title">
-        <h1><%= @character.name %></h1>
-        <div class="character-meta">
-          <span class="character-owner">
-            <%= link_to "@#{@character.user.username}", "#", class: 'username-link' %>
-          </span>
-          <% if @character.nsfw %>
-            <span class="badge badge-nsfw"><%= t('characters.show.nsfw') %></span>
-          <% end %>
-          <% if @character.hidden %>
-            <span class="badge badge-hidden"><%= t('characters.show.hidden') %></span>
-          <% end %>
+<% if @character.color_scheme.present? %>
+  <style>
+    :root {
+        --bg-primary: <%= @character.color_scheme['background'] %>;
+    }
+
+    #character-<%= @character.id %> {
+        --bg-primary: <%= @character.color_scheme['background'] %>;
+        --bg-secondary: <%= @character.color_scheme['cardBackground'] %>;
+        --bg-tertiary: <%= @character.color_scheme['cardHeaderBackground'] %>;
+        --text-primary: <%= @character.color_scheme['text'] %>;
+        --text-secondary: <%= @character.color_scheme['textMedium'] %>;
+        --text-muted: <%= @character.color_scheme['textLight'] %>;
+        --accent-primary: <%= @character.color_scheme['primary'] %>;
+        --accent-primary-hover: <%= @character.color_scheme['primary'] %>;
+        --accent-bg-primary: <%= @character.color_scheme['primary'] %>;
+        --accent-bg-primary-hover: <%= @character.color_scheme['primary'] %>;
+        --accent-secondary: <%= @character.color_scheme['accent1'] %>;
+        --accent-tertiary: <%= @character.color_scheme['accent2'] %>;
+        --accent-quaternary: #ffc107;
+        --border-color: <%= @character.color_scheme['border'] %>;
+    }
+  </style>
+<% end %>
+
+<div id="character-<%= @character.id %>">
+<header class="page-card-header">
+  <div class="page-header-backdrop" style="background-image: url('<%= html_escape @character.cover_image_url %>')"></div>
+
+  <div class="page-header-content">
+    <div class="page-container">
+      <div class="character-card large card">
+        <div class="character-content">
+          <div class="character-title">
+            <div class="character-name">
+              <h1><%= @character.name %></h1>
+
+              <div class="character-meta">
+                <span class="character-owner">
+                  <%= link_to "@#{@character.user.username}", user_path(@character.user.username), class: 'username-link' %>
+                </span>
+
+                <span class="character-badges">
+                  <% if @character.user.admin? %>
+                    <span class="badge badge-admin"><%= t('characters.show.admin') %></span>
+                  <% end %>
+                  <% if @character.nsfw %>
+                    <span class="badge badge-nsfw"><%= t('characters.show.nsfw') %></span>
+                  <% end %>
+                  <% if @character.hidden %>
+                    <span class="badge badge-hidden"><%= t('characters.show.hidden') %></span>
+                  <% end %>
+                </span>
+              </div>
+            </div>
+
+            <% if @character.managed_by?(current_user) %>
+              <div class="character-actions">
+                <%= link_to t('characters.show.edit'), edit_character_path(username: @character.user.username, slug: @character.slug), class: 'btn btn-secondary' %>
+              </div>
+            <% end %>
+          </div>
+
+          <div class="character-attributes">
+            <ul class="attribute-table">
+              <li data-attribute-id="species">
+                <div class="attribute-data">
+                  <div class="key"><%= t('characters.attributes.species') %></div>
+                  <div class="value"><%= @character.species %></div>
+                </div>
+              </li>
+
+              <% @character.custom_attributes.each do |attribute| %>
+                <li data-attribute-id="<%= attribute.id %>">
+                  <div class="attribute-data">
+                    <div class="key"><%= attribute.name %></div>
+                    <div class="value"><%= attribute.value %></div>
+                  </div>
+                </li>
+              <% end %>
+            </ul>
+          </div>
+
+          <div class="important-notes">
+            <h2><%= t('characters.show.important_notes') %></h2>
+            <div class="rich-text">
+              <%= simple_format(@character.special_notes) %>
+            </div>
+          </div>
+        </div>
+
+        <div class="character-image">
+          <%= image_tag @character.avatar_url(:medium), alt: @character.name %>
+          <div class="frame"></div>
         </div>
       </div>
-
-      <% if @character.managed_by?(current_user) %>
-        <div class="character-actions">
-          <%= link_to t('characters.show.edit'), edit_character_path(username: @character.user.username, slug: @character.slug), class: 'btn btn-secondary' %>
-          <%= button_to t('characters.show.delete'), character_path(username: @character.user.username, slug: @character.slug),
-                        method: :delete,
-                        data: { confirm: t('characters.show.delete_confirm', name: @character.name) },
-                        class: 'btn btn-outline' %>
-        </div>
-      <% end %>
     </div>
-  </header>
+  </div>
+</header>
 
+<div class="page-container">
   <div class="character-content">
-    <!-- Basic Info Card -->
-    <section class="character-card">
-      <h2><%= t('characters.show.basic_info') %></h2>
-      <div class="character-info-grid">
-        <div class="info-item">
-          <span class="info-label"><%= t('characters.form.species') %></span>
-          <span class="info-value"><%= @character.species %></span>
-        </div>
 
-        <div class="info-item">
-          <span class="info-label"><%= t('characters.form.gender') %></span>
-          <span class="info-value"><%= @character.gender %></span>
-        </div>
-
-        <div class="info-item">
-          <span class="info-label"><%= t('characters.form.height') %></span>
-          <span class="info-value"><%= @character.height %></span>
-        </div>
-
-        <div class="info-item">
-          <span class="info-label"><%= t('characters.form.weight') %></span>
-          <span class="info-value"><%= @character.weight %></span>
-        </div>
-
-        <div class="info-item">
-          <span class="info-label"><%= t('characters.form.body_type') %></span>
-          <span class="info-value"><%= @character.body_type %></span>
-        </div>
-
-        <div class="info-item">
-          <span class="info-label"><%= t('characters.form.personality') %></span>
-          <span class="info-value"><%= @character.personality %></span>
-        </div>
-      </div>
+    <section class="swatch-bar">
+      <% if @character.swatches.empty? %>
+        <div class="swatch swatch-bar-placeholder"><%= t('characters.show.no_swatches') %></div>
+      <% end %>
+      <% @character.swatches.each do |swatch| %>
+        <div class="swatch" style="background-color: <%= swatch %>"><%= swatch %></div>
+      <% end %>
     </section>
 
-    <!-- Profile/Bio -->
-    <% if @character.profile.present? %>
-      <section class="character-card">
-        <h2><%= t('characters.show.profile') %></h2>
-        <div class="character-description">
-          <%= simple_format(@character.profile) %>
-        </div>
-      </section>
-    <% end %>
+    <!-- About -->
+    <section class="card">
+      <h3><%= t('characters.show.profile', name: @character.name) %></h3>
+      <div class="character-description">
+        <%= simple_format(@character.profile) %>
+        <% if @character.profile.blank? %>
+          <p class="placeholder"><%= t('characters.show.no_profile') %></p>
+        <% end %>
+      </div>
+    </section>
 
     <!-- Likes and Dislikes -->
     <div class="character-preferences">
-      <section class="character-card preference-card">
-        <h2><%= t('characters.show.likes') %></h2>
+      <section class="card">
+        <h3><%= t('characters.show.likes') %></h3>
         <div class="character-description">
           <%= simple_format(@character.likes) %>
+          <% if @character.likes.blank? %>
+            <p class="placeholder"><%= t('characters.show.no_likes') %></p>
+          <% end %>
         </div>
       </section>
 
-      <section class="character-card preference-card">
-        <h2><%= t('characters.show.dislikes') %></h2>
+      <section class="card">
+        <h3><%= t('characters.show.dislikes') %></h3>
         <div class="character-description">
           <%= simple_format(@character.dislikes) %>
+          <% if @character.dislikes.blank? %>
+            <p class="placeholder"><%= t('characters.show.no_dislikes') %></p>
+          <% end %>
         </div>
       </section>
     </div>
 
-    <!-- Special Notes -->
-    <section class="character-card">
-      <h2><%= t('characters.show.special_notes') %></h2>
-      <div class="character-description">
-        <%= simple_format(@character.special_notes) %>
-      </div>
+    <!-- Character Gallery -->
+    <section class="character-gallery">
+      <% @character.images.each do |image| %>
+        <div class="gallery-image">
+          <%= link_to image_tag(image.active_image.url(:medium)), image.active_image.url(:large), target: '_blank' %>
+        </div>
+      <% end %>
     </section>
 
     <!-- Character Details Footer -->
-    <section class="character-footer">
+    <section class="card character-footer">
       <div class="character-timestamps">
         <span class="timestamp">
           <%= t('characters.show.created_at', date: l(@character.created_at, format: :long)) %>
@@ -113,8 +166,13 @@
 
       <div class="character-shortcode">
         <span class="shortcode-label"><%= t('characters.show.shortcode') %>:</span>
-        <code><%= @character.shortcode %></code>
+        <a href="https://ref.st/<%= @character.shortcode %>" target="_blank">ref.st/<code><%= @character.shortcode %></code></a>
+      </div>
+
+      <div class="profile-version">
+        <%= t('characters.show.profile_version', version: @character.version) %>
       </div>
     </section>
   </div>
+</div>
 </div>

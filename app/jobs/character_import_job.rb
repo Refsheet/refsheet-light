@@ -93,10 +93,11 @@ class CharacterImportJob < ApplicationJob
 
     # Load Color Scheme
     if remote_data['color_scheme'].present?
-      character.color_scheme = ColorScheme.new(
+      character.color_scheme = ColorScheme.create!(
         name: remote_data['color_scheme']['name'],
         color_data: remote_data['color_scheme']['color_data']
       )
+      character.save!
     end
 
     # Process images

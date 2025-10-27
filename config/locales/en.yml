@@ -45,7 +45,7 @@ en:
       delete: "Delete Character"
       delete_confirm: "Are you sure you want to delete %{name}? This cannot be undone."
       basic_info: "Basic Information"
-      profile: "Profile"
+      profile: "About %{name}"
       likes: "Likes"
       dislikes: "Dislikes"
       special_notes: "Special Notes"
@@ -54,6 +54,12 @@ en:
       shortcode: "Shortcode"
       created_at: "Created %{date}"
       updated_at: "Updated %{date}"
+      admin: "Admin"
+      important_notes: "Important Notes"
+      profile_version: "Version %{version}"
+      no_profile: "This character is truly an enigma..."
+      no_likes: "This character doesn't seem to favor anything in particular..."
+      no_dislikes: "This character doesn't seem to dislike anything in particular..."
     create:
       success: "Character '%{name}' created successfully!"
       failure: "Could not create character. Please check the form for errors."
@@ -101,6 +107,8 @@ en:
       username: "Remote Username"
       character_slug: "Remote Character URL Slug"
       submit: "Start Import"
+    attributes:
+      species: "Species"
 
   errors:
     not_found: "The page you were looking for doesn't exist."

@@ -49,6 +49,8 @@ class Character < ApplicationRecord
   include RankedModel
   include HasImageAttached
 
+  Attribute = Struct.new(:id, :name, :value, keyword_init: true)
+
   belongs_to :user
   belongs_to :color_scheme, autosave: true, optional: true
   belongs_to :featured_image, class_name: "Image", optional: true
@@ -119,7 +121,7 @@ class Character < ApplicationRecord
                   ]
 
   has_image_attached :cover_image,
-                     default_url: '/assets/default.png',
+                     default_url: '/assets/CharacterProfileIcon.svg',
                      defaults: {
                          crop: :attention,
                      },
@@ -130,7 +132,7 @@ class Character < ApplicationRecord
                      }
 
   has_image_attached :avatar,
-                     default_url: '/assets/default.png',
+                     default_url: '/assets/CharacterProfileIcon.svg',
                      defaults: {
                          crop: :attention,
                      },
@@ -162,7 +164,7 @@ class Character < ApplicationRecord
       Raven.capture_exception e unless a.nil?
       return []
     end
-    a
+    a.collect { |h| Attribute.new(h) }
   end
 
   scope :default_order, -> do
@@ -209,6 +211,22 @@ class Character < ApplicationRecord
 
   def profile_image
     super || Image.new
+  end
+
+  def avatar_url(size = :thumbnail)
+    if self.avatar.attached?
+      self.avatar.url(size)
+    else
+      profile_image.active_image.url(size)
+    end
+  end
+
+  def cover_image_url(size = :large)
+    if self.cover_image.attached?
+      self.cover_image.url(size)
+    else
+      self.featured_image.active_image.url(size)
+    end
   end
 
   def managed_by?(user, no_admin = false)

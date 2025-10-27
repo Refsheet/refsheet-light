@@ -2,6 +2,11 @@
   <header class="page-header">
     <h1><%= t('characters.edit.title', name: @character.name) %></h1>
     <div class="page-header-actions">
+      <%= button_to t('characters.show.delete'), character_path(username: @character.user.username, slug: @character.slug),
+                    method: :delete,
+                    data: { confirm: t('characters.show.delete_confirm', name: @character.name) },
+                    class: 'btn btn-outline' %>
+
       <%= link_to t('common.cancel'), root_path, class: 'btn btn-outline' %>
     </div>
   </header>

@@ -5,7 +5,7 @@
 :root {
   --bg-primary: #1a1a1a;
   --bg-secondary: #2d2d2d;
-  --bg-tertiary: #3a3a3a;
+  --bg-tertiary: rgb(33,33,33);
   --text-primary: #e0e0e0;
   --text-secondary: #b0b0b0;
   --text-muted: #808080;

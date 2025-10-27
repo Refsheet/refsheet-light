@@ -17,3 +17,12 @@
 body.shaded-background {
     background: linear-gradient(-45deg, #000, transparent), linear-gradient(45deg, var(--bg-secondary), var(--accent-primary));
 }
+
+p.placeholder {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+p:last-child {
+    margin-bottom: 0;
+}
