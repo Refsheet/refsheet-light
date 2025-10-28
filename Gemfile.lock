@@ -96,7 +96,7 @@ GEM
       aws-eventstream (~> 1, >= 1.0.2)
     base64 (0.3.0)
     bcrypt (3.1.20)
-    benchmark (0.4.1)
+    benchmark (0.5.0)
     bigdecimal (3.3.1)
     bindex (0.8.1)
     bootsnap (1.18.6)
@@ -114,7 +114,7 @@ GEM
       regexp_parser (>= 1.5, < 3.0)
       xpath (~> 3.2)
     cgi (0.5.0)
-    climate_control (0.2.0)
+    climate_control (1.2.0)
     concurrent-ruby (1.3.5)
     connection_pool (2.5.4)
     counter_culture (3.11.2)
@@ -201,12 +201,12 @@ GEM
     json (2.15.1)
     jwt (3.1.2)
       base64
-    kt-paperclip (6.4.2)
+    kt-paperclip (7.2.2)
       activemodel (>= 4.2.0)
       activesupport (>= 4.2.0)
+      marcel (~> 1.0.1)
       mime-types
-      mimemagic (~> 0.3.0)
-      terrapin (~> 0.6.0)
+      terrapin (>= 0.6.0, < 2.0)
     kt-paperclip-meta (4.0.1)
       kt-paperclip (>= 5.0)
     language_server-protocol (3.17.0.5)
@@ -225,19 +225,15 @@ GEM
       net-imap
       net-pop
       net-smtp
-    marcel (1.1.0)
+    marcel (1.0.4)
     matrix (0.4.3)
     mime-types (3.7.0)
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
     mime-types-data (3.2025.0924)
-    mimemagic (0.3.10)
-      nokogiri (~> 1)
-      rake
     mini_magick (5.3.1)
       logger
     mini_mime (1.1.5)
-    mini_portile2 (2.8.9)
     minitest (5.26.0)
     monetize (1.13.0)
       money (~> 6.12)
@@ -262,8 +258,7 @@ GEM
     net-smtp (0.5.1)
       net-protocol
     nio4r (2.7.4)
-    nokogiri (1.18.10)
-      mini_portile2 (~> 2.8.2)
+    nokogiri (1.18.10-x86_64-linux-gnu)
       racc (~> 1.4)
     os (1.1.4)
     paper_trail (16.0.0)
@@ -417,8 +412,8 @@ GEM
       activerecord (>= 7.1)
       state_machines-activemodel (>= 0.10.0)
     stringio (3.1.7)
-    terrapin (0.6.0)
-      climate_control (>= 0.0.3, < 1.0)
+    terrapin (1.1.1)
+      climate_control
     thor (1.4.0)
     timeout (0.4.3)
     trailblazer-option (0.1.2)
