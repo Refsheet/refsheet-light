@@ -46,7 +46,7 @@ gem "state_machines"
 gem "will_paginate"
 gem "state_machines-activerecord"
 gem "pundit"
-gem "google-cloud-storage", "~> 1.11", require: false
+gem "google-cloud-storage", "~> 1.57", require: false
 gem 'gravatar_image_tag'
 gem 'ledermann-rails-settings'
 gem "counter_culture"
